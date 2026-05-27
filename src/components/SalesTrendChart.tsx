@@ -18,14 +18,14 @@ export interface DayData {
 }
 
 const LOCATION_COLORS: Record<string, string> = {
-  "food-truck": "#F59E0B",
-  "sandy-springs": "#D4720B",
-  "brookhaven": "#10B981",
+  "food-truck": "#C9971A",
+  "sandy-springs": "#2D5A27",
+  "brookhaven": "#3D7A35",
   "buckhead": "#3B82F6",
   "peachtree-corners": "#8B5CF6",
-  "piedmont-park": "#EC4899",
-  "westside": "#06B6D4",
-  "clayton": "#84CC16",
+  "piedmont-park": "#B83232",
+  "westside": "#0891B2",
+  "clayton": "#D97706",
 };
 
 const LOCATION_NAMES: Record<string, string> = {
@@ -75,34 +75,34 @@ export default function SalesTrendChart({ days, selectedLocation, loading }: Pro
 
   if (loading && days.length === 0) {
     return (
-      <div className="bg-henris-card border border-henris-border rounded-xl p-6">
-        <div className="h-5 w-40 bg-henris-muted/30 rounded mb-4 animate-pulse" />
-        <div className="h-56 bg-henris-muted/10 rounded animate-pulse" />
+      <div className="bg-white border border-henris-border rounded-xl p-6 shadow-sm">
+        <div className="h-5 w-40 bg-henris-border rounded mb-4 animate-pulse" />
+        <div className="h-56 bg-henris-bg rounded animate-pulse" />
       </div>
     );
   }
 
   if (days.length === 0) {
     return (
-      <div className="bg-henris-card border border-henris-border rounded-xl p-6 text-center text-henris-cream/50">
+      <div className="bg-white border border-henris-border rounded-xl p-6 text-center text-henris-text-muted shadow-sm">
         No sales data for the selected period
       </div>
     );
   }
 
   return (
-    <div className="bg-henris-card border border-henris-border rounded-xl overflow-hidden">
+    <div className="bg-white border border-henris-border rounded-xl overflow-hidden shadow-sm">
       <div className="px-6 py-4 border-b border-henris-border flex items-center justify-between">
         <div>
-          <h2 className="text-base font-semibold text-white">Daily Revenue Trend</h2>
-          <p className="text-xs text-henris-cream/50 mt-0.5">
+          <h2 className="text-base font-semibold text-henris-text">Daily Revenue Trend</h2>
+          <p className="text-xs text-henris-text-muted mt-0.5">
             {selectedLocation
               ? `Showing: ${LOCATION_NAMES[selectedLocation] || selectedLocation}`
               : "All locations"}
           </p>
         </div>
         {selectedLocation && (
-          <span className="text-xs text-henris-accent bg-henris-accent/10 px-2 py-1 rounded-lg">
+          <span className="text-xs text-henris-green bg-henris-green-bg px-2 py-1 rounded-lg border border-henris-green/20">
             Filtered view
           </span>
         )}
@@ -111,15 +111,15 @@ export default function SalesTrendChart({ days, selectedLocation, loading }: Pro
       <div className="px-4 py-4">
         <ResponsiveContainer width="100%" height={280}>
           <LineChart data={chartData} margin={{ top: 4, right: 16, bottom: 4, left: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#3d2e1a" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E8DFD0" />
             <XAxis
               dataKey="date"
-              tick={{ fill: "#C4A882", fontSize: 11 }}
-              axisLine={{ stroke: "#3d2e1a" }}
+              tick={{ fill: "#8A7260", fontSize: 11 }}
+              axisLine={{ stroke: "#E8DFD0" }}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: "#C4A882", fontSize: 11 }}
+              tick={{ fill: "#8A7260", fontSize: 11 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
@@ -127,10 +127,10 @@ export default function SalesTrendChart({ days, selectedLocation, loading }: Pro
             />
             <Tooltip
               contentStyle={{
-                backgroundColor: "#2a1f12",
-                border: "1px solid #3d2e1a",
+                backgroundColor: "#FFFFFF",
+                border: "1px solid #E8DFD0",
                 borderRadius: "8px",
-                color: "#EDD8C0",
+                color: "#1C1008",
               }}
               formatter={(value: number, name: string) => [
                 formatCurrency(value),
@@ -141,7 +141,7 @@ export default function SalesTrendChart({ days, selectedLocation, loading }: Pro
               formatter={(value) =>
                 value === "total" ? "Total" : (LOCATION_NAMES[value] || value)
               }
-              wrapperStyle={{ fontSize: "11px", paddingTop: "8px", color: "#C4A882" }}
+              wrapperStyle={{ fontSize: "11px", paddingTop: "8px", color: "#5A4830" }}
             />
 
             {selectedLocation ? (
@@ -149,9 +149,9 @@ export default function SalesTrendChart({ days, selectedLocation, loading }: Pro
                 key={selectedLocation}
                 type="monotone"
                 dataKey={selectedLocation}
-                stroke={LOCATION_COLORS[selectedLocation] || "#D4720B"}
+                stroke={LOCATION_COLORS[selectedLocation] || "#2D5A27"}
                 strokeWidth={2.5}
-                dot={{ r: 3, fill: LOCATION_COLORS[selectedLocation] || "#D4720B" }}
+                dot={{ r: 3, fill: LOCATION_COLORS[selectedLocation] || "#2D5A27" }}
                 activeDot={{ r: 5 }}
               />
             ) : (
@@ -161,7 +161,7 @@ export default function SalesTrendChart({ days, selectedLocation, loading }: Pro
                     key={id}
                     type="monotone"
                     dataKey={id}
-                    stroke={LOCATION_COLORS[id] || "#D4720B"}
+                    stroke={LOCATION_COLORS[id] || "#2D5A27"}
                     strokeWidth={1.5}
                     dot={false}
                     activeDot={{ r: 4 }}
@@ -170,7 +170,7 @@ export default function SalesTrendChart({ days, selectedLocation, loading }: Pro
                 <Line
                   type="monotone"
                   dataKey="total"
-                  stroke="#ffffff"
+                  stroke="#1E3E1A"
                   strokeWidth={2}
                   strokeDasharray="4 2"
                   dot={false}

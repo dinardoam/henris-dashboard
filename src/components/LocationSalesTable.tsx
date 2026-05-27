@@ -80,78 +80,78 @@ export default function LocationSalesTable({
   const SortIcon = ({ k }: { k: SortKey }) => {
     if (sortKey !== k) return <ChevronUp className="w-3 h-3 opacity-20" />;
     return sortDir === "asc"
-      ? <ChevronUp className="w-3 h-3 text-henris-accent" />
-      : <ChevronDown className="w-3 h-3 text-henris-accent" />;
+      ? <ChevronUp className="w-3 h-3 text-henris-green" />
+      : <ChevronDown className="w-3 h-3 text-henris-green" />;
   };
 
   if (error) {
     return (
-      <div className="bg-henris-card border border-henris-border rounded-xl p-6 text-center">
-        <AlertCircle className="w-8 h-8 text-red-400 mx-auto mb-2" />
-        <p className="text-red-400 text-sm">{error}</p>
+      <div className="bg-white border border-henris-border rounded-xl p-6 text-center shadow-sm">
+        <AlertCircle className="w-8 h-8 text-henris-red mx-auto mb-2" />
+        <p className="text-henris-red text-sm">{error}</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-henris-card border border-henris-border rounded-xl overflow-hidden">
+    <div className="bg-white border border-henris-border rounded-xl overflow-hidden shadow-sm">
       <div className="px-6 py-4 border-b border-henris-border flex items-center justify-between">
-        <h2 className="text-base font-semibold text-white">Location Sales</h2>
+        <h2 className="text-base font-semibold text-henris-text">Location Sales</h2>
         {loading && (
-          <span className="text-xs text-henris-cream/50 animate-pulse">Loading live data...</span>
+          <span className="text-xs text-henris-text-muted animate-pulse">Loading live data...</span>
         )}
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-henris-border bg-henris-bg/40">
+            <tr className="border-b border-henris-border bg-henris-bg">
               <th
-                className="text-left px-6 py-3 text-xs font-medium text-henris-cream/60 uppercase tracking-wide cursor-pointer hover:text-white transition-colors"
+                className="text-left px-6 py-3 text-xs font-medium text-henris-text-muted uppercase tracking-wide cursor-pointer hover:text-henris-text transition-colors"
                 onClick={() => handleSort("name")}
               >
                 <span className="flex items-center gap-1">Location <SortIcon k="name" /></span>
               </th>
               <th
-                className="text-right px-4 py-3 text-xs font-medium text-henris-cream/60 uppercase tracking-wide cursor-pointer hover:text-white transition-colors"
+                className="text-right px-4 py-3 text-xs font-medium text-henris-text-muted uppercase tracking-wide cursor-pointer hover:text-henris-text transition-colors"
                 onClick={() => handleSort("revenue")}
               >
                 <span className="flex items-center justify-end gap-1">Revenue <SortIcon k="revenue" /></span>
               </th>
               <th
-                className="text-right px-4 py-3 text-xs font-medium text-henris-cream/60 uppercase tracking-wide cursor-pointer hover:text-white transition-colors"
+                className="text-right px-4 py-3 text-xs font-medium text-henris-text-muted uppercase tracking-wide cursor-pointer hover:text-henris-text transition-colors"
                 onClick={() => handleSort("orders")}
               >
                 <span className="flex items-center justify-end gap-1">Orders <SortIcon k="orders" /></span>
               </th>
               <th
-                className="text-right px-6 py-3 text-xs font-medium text-henris-cream/60 uppercase tracking-wide cursor-pointer hover:text-white transition-colors"
+                className="text-right px-6 py-3 text-xs font-medium text-henris-text-muted uppercase tracking-wide cursor-pointer hover:text-henris-text transition-colors"
                 onClick={() => handleSort("avgTicket")}
               >
                 <span className="flex items-center justify-end gap-1">Avg Ticket <SortIcon k="avgTicket" /></span>
               </th>
-              <th className="text-right px-6 py-3 text-xs font-medium text-henris-cream/60 uppercase tracking-wide">
+              <th className="text-right px-6 py-3 text-xs font-medium text-henris-text-muted uppercase tracking-wide">
                 vs Median
               </th>
             </tr>
           </thead>
           <tbody>
             {/* All Locations row */}
-            <tr className="border-b border-henris-border bg-henris-accent/10">
-              <td className="px-6 py-3 font-semibold text-henris-accent-light">All Locations</td>
-              <td className="px-4 py-3 text-right font-bold text-white">{formatCurrency(total.revenue)}</td>
-              <td className="px-4 py-3 text-right font-semibold text-henris-cream">{total.orders.toLocaleString()}</td>
-              <td className="px-6 py-3 text-right text-henris-cream">{formatCurrencyExact(total.avgTicket)}</td>
-              <td className="px-6 py-3 text-right text-henris-cream/40">—</td>
+            <tr className="border-b border-henris-border bg-henris-green-bg">
+              <td className="px-6 py-3 font-semibold text-henris-green">All Locations</td>
+              <td className="px-4 py-3 text-right font-bold text-henris-text">{formatCurrency(total.revenue)}</td>
+              <td className="px-4 py-3 text-right font-semibold text-henris-text-secondary">{total.orders.toLocaleString()}</td>
+              <td className="px-6 py-3 text-right text-henris-text-secondary">{formatCurrencyExact(total.avgTicket)}</td>
+              <td className="px-6 py-3 text-right text-henris-text-muted">—</td>
             </tr>
 
             {loading && locations.length === 0
               ? Array.from({ length: 8 }).map((_, i) => (
                 <tr key={i} className="border-b border-henris-border/50 animate-pulse">
-                  <td className="px-6 py-3"><div className="h-4 bg-henris-muted/30 rounded w-32" /></td>
-                  <td className="px-4 py-3 text-right"><div className="h-4 bg-henris-muted/30 rounded w-20 ml-auto" /></td>
-                  <td className="px-4 py-3 text-right"><div className="h-4 bg-henris-muted/30 rounded w-12 ml-auto" /></td>
-                  <td className="px-6 py-3 text-right"><div className="h-4 bg-henris-muted/30 rounded w-16 ml-auto" /></td>
+                  <td className="px-6 py-3"><div className="h-4 bg-henris-border rounded w-32" /></td>
+                  <td className="px-4 py-3 text-right"><div className="h-4 bg-henris-border rounded w-20 ml-auto" /></td>
+                  <td className="px-4 py-3 text-right"><div className="h-4 bg-henris-border rounded w-12 ml-auto" /></td>
+                  <td className="px-6 py-3 text-right"><div className="h-4 bg-henris-border rounded w-16 ml-auto" /></td>
                   <td className="px-6 py-3" />
                 </tr>
               ))
@@ -167,44 +167,44 @@ export default function LocationSalesTable({
                     onClick={() => onSelectLocation(isSelected ? null : loc.id)}
                     className={`border-b border-henris-border/50 cursor-pointer transition-colors ${
                       isSelected
-                        ? "bg-henris-accent/15"
-                        : "hover:bg-henris-bg/50"
+                        ? "bg-henris-green-bg"
+                        : "hover:bg-henris-bg"
                     }`}
                   >
                     <td className="px-6 py-3">
                       <div className="flex items-center gap-2">
                         <div
                           className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                            !hasData ? "bg-henris-muted" : aboveMedian ? "bg-green-400" : "bg-red-400"
+                            !hasData ? "bg-henris-muted" : aboveMedian ? "bg-green-500" : "bg-henris-red"
                           }`}
                         />
-                        <span className={`font-medium ${isSelected ? "text-henris-accent-light" : "text-white"}`}>
+                        <span className={`font-medium ${isSelected ? "text-henris-green" : "text-henris-text"}`}>
                           {loc.name}
                         </span>
                         {loc.error && (
-                          <span className="text-xs text-red-400/70">(unavailable)</span>
+                          <span className="text-xs text-henris-red/70">(unavailable)</span>
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-right font-semibold text-white">
+                    <td className="px-4 py-3 text-right font-semibold text-henris-text">
                       {hasData ? formatCurrency(loc.revenue) : <span className="text-henris-muted">—</span>}
                     </td>
-                    <td className="px-4 py-3 text-right text-henris-cream">
+                    <td className="px-4 py-3 text-right text-henris-text-secondary">
                       {hasData ? loc.orders.toLocaleString() : <span className="text-henris-muted">—</span>}
                     </td>
-                    <td className="px-6 py-3 text-right text-henris-cream">
+                    <td className="px-6 py-3 text-right text-henris-text-secondary">
                       {hasData ? formatCurrencyExact(loc.avgTicket) : <span className="text-henris-muted">—</span>}
                     </td>
                     <td className="px-6 py-3 text-right">
                       {hasData ? (
                         <span className={`flex items-center justify-end gap-1 text-xs font-medium ${
-                          aboveMedian ? "text-green-400" : "text-red-400"
+                          aboveMedian ? "text-green-700" : "text-henris-red"
                         }`}>
                           {aboveMedian ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
                           {Math.abs(pctVsMedian).toFixed(1)}%
                         </span>
                       ) : (
-                        <span className="text-henris-muted/40 text-xs">—</span>
+                        <span className="text-henris-muted text-xs">—</span>
                       )}
                     </td>
                   </tr>
@@ -215,7 +215,7 @@ export default function LocationSalesTable({
       </div>
 
       {sorted.length > 0 && (
-        <div className="px-6 py-2 text-xs text-henris-cream/40 border-t border-henris-border/50">
+        <div className="px-6 py-2 text-xs text-henris-text-muted border-t border-henris-border/50">
           Click a row to highlight it in the trend chart below
         </div>
       )}

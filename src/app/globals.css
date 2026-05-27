@@ -3,16 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --bg: #1a1008;
-  --card: #2a1f12;
-  --border: #3d2e1a;
-  --muted: #5a4530;
-  --accent: #D4720B;
-  --accent-light: #F08030;
-  --cream: #D4B896;
-  --cream-light: #EDD8C0;
-  --text: #F3EDE3;
-  --text-secondary: #C4A882;
+  --bg: #FAF7F2;
+  --bg-deep: #F2EDE3;
+  --card: #FFFFFF;
+  --card-warm: #FDF9F4;
+  --border: #E8DFD0;
+  --border-light: #F0EAE0;
+  --muted: #C4B09A;
+  --green: #2D5A27;
+  --green-light: #3D7A35;
+  --red: #B83232;
+  --gold: #C9971A;
+  --text: #1C1008;
+  --text-secondary: #5A4830;
+  --text-muted: #8A7260;
 }
 
 * {
@@ -31,22 +35,22 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #2a1f12;
+  background: #F2EDE3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #5a4530;
+  background: #C4B09A;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #7a6040;
+  background: #8A7260;
 }
 
 .recharts-tooltip-wrapper .recharts-default-tooltip {
-  background-color: #2a1f12 !important;
-  border: 1px solid #3d2e1a !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #E8DFD0 !important;
   border-radius: 8px !important;
 }
 
 .recharts-cartesian-grid line {
-  stroke: #3d2e1a;
+  stroke: #E8DFD0;
 }

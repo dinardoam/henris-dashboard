@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Coffee, TrendingUp, TrendingDown, DollarSign, ShoppingBag, BarChart3, RefreshCw } from "lucide-react";
+import { UtensilsCrossed, TrendingUp, TrendingDown, DollarSign, ShoppingBag, BarChart3, RefreshCw } from "lucide-react";
 import LocationSalesTable, { LocationData } from "@/components/LocationSalesTable";
 import SalesTrendChart, { DayData } from "@/components/SalesTrendChart";
 import CateringPanel, { CateringLocation } from "@/components/CateringPanel";
@@ -97,35 +97,35 @@ export default function Dashboard() {
   const topLocation = [...locations].sort((a, b) => b.revenue - a.revenue)[0];
 
   return (
-    <div className="min-h-screen bg-henris-bg text-white">
+    <div className="min-h-screen bg-henris-bg text-henris-text">
       {/* Header */}
-      <header className="border-b border-henris-border bg-henris-card sticky top-0 z-50">
+      <header className="border-b border-henris-border bg-white sticky top-0 z-50 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-henris-accent rounded-lg flex items-center justify-center flex-shrink-0">
-                <Coffee className="w-5 h-5 text-white" />
+              <div className="w-9 h-9 bg-henris-green rounded-lg flex items-center justify-center flex-shrink-0">
+                <UtensilsCrossed className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="text-base font-bold text-white leading-tight">Henri&apos;s Bakery</h1>
-                <p className="text-xs text-henris-cream/50 leading-tight">Sales Dashboard · All Locations</p>
+                <h1 className="text-base font-bold text-henris-green leading-tight">Henri&apos;s Bakery</h1>
+                <p className="text-xs text-henris-text-muted leading-tight">Sales Dashboard · All Locations</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
               <button
                 onClick={() => { fetchSales(); fetchCatering(); }}
-                className="p-1.5 rounded-lg text-henris-cream/50 hover:text-white hover:bg-henris-muted/30 transition-colors"
+                className="p-1.5 rounded-lg text-henris-text-muted hover:text-henris-green hover:bg-henris-green-bg transition-colors"
                 title="Refresh data"
               >
                 <RefreshCw className={`w-4 h-4 ${salesLoading ? "animate-spin" : ""}`} />
               </button>
               {lastUpdated && (
-                <span className="hidden sm:block text-xs text-henris-cream/40">
+                <span className="hidden sm:block text-xs text-henris-text-muted">
                   Updated {lastUpdated.toLocaleTimeString()}
                 </span>
               )}
-              <span className="hidden sm:inline-flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/20 rounded-full px-3 py-1 text-xs">
-                <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
+              <span className="hidden sm:inline-flex items-center gap-1.5 bg-green-500/10 text-green-700 border border-green-200 rounded-full px-3 py-1 text-xs">
+                <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
                 Live
               </span>
             </div>
@@ -134,7 +134,7 @@ export default function Dashboard() {
       </header>
 
       {/* KPI Strip */}
-      <div className="border-b border-henris-border bg-henris-card/50">
+      <div className="border-b border-henris-border bg-henris-bg-deep">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <KpiCard
@@ -142,24 +142,24 @@ export default function Dashboard() {
               value={total ? formatCurrency(total.revenue) : "—"}
               sub={
                 trend ? (
-                  <span className={`flex items-center gap-1 text-xs font-medium ${trend.up ? "text-green-400" : "text-red-400"}`}>
+                  <span className={`flex items-center gap-1 text-xs font-medium ${trend.up ? "text-green-700" : "text-red-600"}`}>
                     {trend.up ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
                     {trend.value}% period trend
                   </span>
                 ) : (
-                  <span className="text-xs text-henris-cream/40">Loading...</span>
+                  <span className="text-xs text-henris-text-muted">Loading...</span>
                 )
               }
               icon={<DollarSign className="w-4 h-4" />}
-              accent="accent"
+              accent="green"
               loading={salesLoading}
             />
             <KpiCard
               label="Total Orders"
               value={total ? total.orders.toLocaleString() : "—"}
-              sub={<span className="text-xs text-henris-cream/40">{locations.length} locations</span>}
+              sub={<span className="text-xs text-henris-text-muted">{locations.length} locations</span>}
               icon={<ShoppingBag className="w-4 h-4" />}
-              accent="gold"
+              accent="red"
               loading={salesLoading}
             />
             <KpiCard
@@ -167,9 +167,9 @@ export default function Dashboard() {
               value={total && total.orders > 0
                 ? `$${(total.revenue / total.orders).toFixed(2)}`
                 : "—"}
-              sub={<span className="text-xs text-henris-cream/40">across all locations</span>}
+              sub={<span className="text-xs text-henris-text-muted">across all locations</span>}
               icon={<BarChart3 className="w-4 h-4" />}
-              accent="accent"
+              accent="green"
               loading={salesLoading}
             />
             <KpiCard
@@ -177,8 +177,8 @@ export default function Dashboard() {
               value={topLocation?.name || "—"}
               sub={
                 topLocation
-                  ? <span className="text-xs text-henris-cream/40">{formatCurrency(topLocation.revenue)}</span>
-                  : <span className="text-xs text-henris-cream/40">No data</span>
+                  ? <span className="text-xs text-henris-text-muted">{formatCurrency(topLocation.revenue)}</span>
+                  : <span className="text-xs text-henris-text-muted">No data</span>
               }
               icon={<TrendingUp className="w-4 h-4" />}
               accent="gold"
@@ -192,7 +192,7 @@ export default function Dashboard() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Date Range Picker */}
         <div className="flex items-center justify-between">
-          <h2 className="text-sm text-henris-cream/60 font-medium">Date Range</h2>
+          <h2 className="text-sm text-henris-text-secondary font-medium">Date Range</h2>
           <DateRangePicker value={dateRange} onChange={setDateRange} />
         </div>
 
@@ -223,9 +223,9 @@ export default function Dashboard() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-henris-border mt-8 py-4">
+      <footer className="border-t border-henris-border mt-8 py-4 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs text-henris-cream/30">
+          <p className="text-center text-xs text-henris-text-muted">
             Henri&apos;s Bakery Sales Dashboard · Built by Max · Data sourced from Clover POS &amp; Monkey Media
           </p>
         </div>
@@ -246,26 +246,26 @@ function KpiCard({
   value: string;
   sub: React.ReactNode;
   icon: React.ReactNode;
-  accent: "accent" | "gold";
+  accent: "green" | "red" | "gold";
   loading?: boolean;
 }) {
+  const accentStyles = {
+    green: "bg-henris-green-bg text-henris-green",
+    red: "bg-henris-red-bg text-henris-red",
+    gold: "bg-henris-gold-bg text-henris-gold",
+  };
+
   return (
-    <div className="bg-henris-card rounded-xl border border-henris-border p-4">
+    <div className="bg-white rounded-xl border border-henris-border p-4 shadow-sm">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs text-henris-cream/50 mb-1">{label}</p>
-          <p className={`text-xl font-bold text-white ${loading ? "animate-pulse text-henris-cream/30" : ""}`}>
+          <p className="text-xs text-henris-text-muted mb-1">{label}</p>
+          <p className={`text-xl font-bold text-henris-text ${loading ? "animate-pulse text-henris-muted" : ""}`}>
             {value}
           </p>
           <div className="mt-1">{sub}</div>
         </div>
-        <div
-          className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 ${
-            accent === "accent"
-              ? "bg-henris-accent/15 text-henris-accent-light"
-              : "bg-henris-gold/15 text-henris-gold"
-          }`}
-        >
+        <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5 ${accentStyles[accent]}`}>
           {icon}
         </div>
       </div>

@@ -1,18 +1,18 @@
 const https = require('https');
 
 const LOCATIONS = [
-  { id: 'food-truck',        name: 'Food Truck',         mid: 'B9P6JM42Y0DG1' },
-  { id: 'sandy-springs',     name: 'Sandy Springs',      mid: 'ZMT81NE2T54Z1' },
-  { id: 'brookhaven',        name: 'Brookhaven',         mid: '98K9CNBD6ESM1' },
-  { id: 'buckhead',          name: 'Buckhead',           mid: 'FWS70882BKEY1' },
-  { id: 'peachtree-corners', name: 'Peachtree Corners',  mid: 'M75D5N3B9C711' },
-  { id: 'piedmont-park',     name: 'Piedmont Park',      mid: '8N6SWBNY17NX1' },
-  { id: 'westside',          name: 'Westside',           mid: '0FPWXY4D6EDY1' },
-  { id: 'clayton',           name: 'Clayton',            mid: 'X5AJF514H48T1' },
+  { id: 'food-truck',        name: "Food Truck",        mid: "B9P6JM42Y0DG1", envKey: "CLOVER_FOODTRUCK_API_KEY" },
+  { id: 'sandy-springs',     name: "Sandy Springs",     mid: "ZMT81NE2T54Z1", envKey: "CLOVER_SANDYSPRINGS_API_KEY" },
+  { id: 'brookhaven',        name: "Brookhaven",        mid: "98K9CNBD6ESM1", envKey: "CLOVER_BROOKHAVEN_API_KEY" },
+  { id: 'buckhead',          name: "Buckhead",          mid: "FWS70882BKEY1", envKey: "CLOVER_BUCKHEAD_API_KEY" },
+  { id: 'peachtree-corners', name: "Peachtree Corners", mid: "M75D5N3B9C711", envKey: "CLOVER_PTCORNERS_API_KEY" },
+  { id: 'piedmont-park',     name: "Piedmont Park",     mid: "8N6SWBNY17NX1", envKey: "CLOVER_PIEDMONT_API_KEY" },
+  { id: 'westside',          name: "Westside",          mid: "0FPWXY4D6EDY1", envKey: "CLOVER_WESTSIDE_API_KEY" },
+  { id: 'clayton',           name: "Clayton",           mid: "X5AJF514H48T1", envKey: "CLOVER_CLAYTON_API_KEY" },
 ];
 
-// Fallback dev key — in production set CLOVER_HENRIS_API_KEY in Netlify env vars
-const FALLBACK_KEY = '6d41abaf-89c8-9a8c-e2a1-c06eb2d59d52';
+// Global fallback key for backward compat — per-location keys take priority
+const FALLBACK_KEY = process.env.CLOVER_HENRIS_API_KEY || '6d41abaf-89c8-9a8c-e2a1-c06eb2d59d52';
 
 function fetchPage(mid, apiKey, start, end, offset) {
   return new Promise((resolve, reject) => {
@@ -47,7 +47,7 @@ async function fetchAllOrders(mid, apiKey, start, end) {
 }
 
 function summarizeOrders(orders) {
-  const revenue = orders.reduce((s, o) => s + (o.total || 0) / 100, 0);
+  const revenue = orders.reduce((s, o) => s + ((o.total || 0) - (o.taxAmount || 0)) / 100, 0);
   return { revenue: Math.round(revenue * 100) / 100, orders: orders.length };
 }
 
@@ -56,21 +56,25 @@ function groupByDay(orders, locationId) {
   for (const order of orders) {
     const d = new Date(order.clientCreatedTime).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
     if (!map[d]) map[d] = 0;
-    map[d] += (order.total || 0) / 100;
+    map[d] += ((order.total || 0) - (order.taxAmount || 0)) / 100;
   }
   return map;
 }
 
 exports.handler = async (event) => {
-  const apiKey = process.env.CLOVER_HENRIS_API_KEY || FALLBACK_KEY;
+  // apiKey resolved per-location below
 
   const { startDate, endDate } = event.queryStringParameters || {};
   const start = startDate ? new Date(startDate).getTime() : Date.now() - 7 * 86400000;
   const end = endDate ? new Date(endDate).getTime() + 86400000 : Date.now();
 
-  // Fetch all locations in parallel
+  // Fetch all locations in parallel, using per-location API keys
   const results = await Promise.all(
     LOCATIONS.map(async (loc) => {
+      const apiKey = process.env[loc.envKey] || FALLBACK_KEY;
+      if (!apiKey) {
+        return { ...loc, revenue: 0, orders: 0, avgTicket: 0, error: 'No API key configured' };
+      }
       try {
         const { orders, error } = await fetchAllOrders(loc.mid, apiKey, start, end);
         if (error) {

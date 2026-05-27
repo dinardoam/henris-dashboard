@@ -63,9 +63,9 @@ export default function DateRangePicker({
     <div className="relative inline-block">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 bg-henris-card border border-henris-border rounded-lg px-4 py-2 text-sm text-henris-cream hover:border-henris-accent transition-colors"
+        className="flex items-center gap-2 bg-white border border-henris-border rounded-lg px-4 py-2 text-sm text-henris-text-secondary hover:border-henris-green transition-colors shadow-sm"
       >
-        <Calendar className="w-4 h-4 text-henris-accent" />
+        <Calendar className="w-4 h-4 text-henris-green" />
         <span>
           {value.from === value.to
             ? value.from
@@ -74,14 +74,14 @@ export default function DateRangePicker({
       </button>
 
       {open && (
-        <div className="absolute top-full left-0 mt-2 z-50 bg-henris-card border border-henris-border rounded-xl p-4 shadow-xl min-w-[280px]">
-          <p className="text-xs text-henris-cream/60 font-medium mb-3 uppercase tracking-wide">Quick Select</p>
+        <div className="absolute top-full left-0 mt-2 z-50 bg-white border border-henris-border rounded-xl p-4 shadow-xl min-w-[280px]">
+          <p className="text-xs text-henris-text-muted font-medium mb-3 uppercase tracking-wide">Quick Select</p>
           <div className="flex flex-wrap gap-2 mb-4">
             {PRESETS.map((p) => (
               <button
                 key={p.label}
                 onClick={() => applyPreset(p.days)}
-                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-henris-bg border border-henris-border text-henris-cream hover:border-henris-accent hover:text-white transition-colors"
+                className="px-3 py-1.5 text-xs font-medium rounded-lg bg-henris-bg border border-henris-border text-henris-text-secondary hover:border-henris-green hover:text-henris-green transition-colors"
               >
                 {p.label}
               </button>
@@ -89,27 +89,27 @@ export default function DateRangePicker({
           </div>
           <div className="space-y-2">
             <div>
-              <label className="text-xs text-henris-cream/60 mb-1 block">From</label>
+              <label className="text-xs text-henris-text-muted mb-1 block">From</label>
               <input
                 type="date"
                 value={value.from}
                 onChange={(e) => onChange({ ...value, from: e.target.value })}
-                className="w-full bg-henris-bg border border-henris-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-henris-accent"
+                className="w-full bg-henris-bg border border-henris-border rounded-lg px-3 py-2 text-sm text-henris-text focus:outline-none focus:ring-1 focus:ring-henris-green"
               />
             </div>
             <div>
-              <label className="text-xs text-henris-cream/60 mb-1 block">To</label>
+              <label className="text-xs text-henris-text-muted mb-1 block">To</label>
               <input
                 type="date"
                 value={value.to}
                 onChange={(e) => onChange({ ...value, to: e.target.value })}
-                className="w-full bg-henris-bg border border-henris-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-henris-accent"
+                className="w-full bg-henris-bg border border-henris-border rounded-lg px-3 py-2 text-sm text-henris-text focus:outline-none focus:ring-1 focus:ring-henris-green"
               />
             </div>
           </div>
           <button
             onClick={() => setOpen(false)}
-            className="mt-3 w-full bg-henris-accent hover:bg-henris-accent-light text-white text-sm font-medium py-2 rounded-lg transition-colors"
+            className="mt-3 w-full bg-henris-green hover:bg-henris-green-light text-white text-sm font-medium py-2 rounded-lg transition-colors"
           >
             Apply
           </button>
