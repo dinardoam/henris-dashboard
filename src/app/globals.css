@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #1a1008;
+  --card: #2a1f12;
+  --border: #3d2e1a;
+  --muted: #5a4530;
+  --accent: #D4720B;
+  --accent-light: #F08030;
+  --cream: #D4B896;
+  --cream-light: #EDD8C0;
+  --text: #F3EDE3;
+  --text-secondary: #C4A882;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #2a1f12;
+}
+::-webkit-scrollbar-thumb {
+  background: #5a4530;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7a6040;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #2a1f12 !important;
+  border: 1px solid #3d2e1a !important;
+  border-radius: 8px !important;
+}
+
+.recharts-cartesian-grid line {
+  stroke: #3d2e1a;
+}
